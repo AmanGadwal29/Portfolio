@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  HiMagnifyingGlass, HiOutlineHashtag, HiOutlineArrowDownTray, HiOutlineEnvelope, HiOutlineSquares2X2, HiArrowUpRight,
+  HiMagnifyingGlass, HiOutlineArrowDownTray, HiOutlineEnvelope, HiOutlineSquares2X2, HiArrowUpRight,
+  HiOutlineHome, HiOutlineUser, HiOutlineCodeBracket, HiOutlineBriefcase, HiOutlineMap, HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
 import { navLinks, profile, projects } from "../data/portfolio";
 import { ease } from "./ui";
 
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+const navIcons = {
+  home: HiOutlineHome,
+  about: HiOutlineUser,
+  skills: HiOutlineCodeBracket,
+  projects: HiOutlineBriefcase,
+  journey: HiOutlineMap,
+  contact: HiOutlineChatBubbleLeftRight,
+};
 
 export default function CommandPalette({ open, onClose }) {
   const [q, setQ] = useState("");
@@ -15,7 +25,7 @@ export default function CommandPalette({ open, onClose }) {
 
   const items = useMemo(
     () => [
-      ...navLinks.map((l) => ({ group: "Navigate", label: l.label, icon: HiOutlineHashtag, run: () => go(l.id) })),
+      ...navLinks.map((l) => ({ group: "Navigate", label: l.label, icon: navIcons[l.id] || HiArrowUpRight, run: () => go(l.id) })),
       ...projects.map((p) => ({ group: "Projects", label: p.title, icon: HiOutlineSquares2X2, run: () => go("projects") })),
       { group: "Actions", label: "Download resume", icon: HiOutlineArrowDownTray, run: () => window.open(profile.resume, "_blank") },
       { group: "Actions", label: "Send an email", icon: HiOutlineEnvelope, run: () => (window.location.href = `mailto:${profile.email}`) },
