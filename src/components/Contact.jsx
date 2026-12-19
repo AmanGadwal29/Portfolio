@@ -109,11 +109,11 @@ export default function Contact() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-xs text-zinc-400">Your name</span>
-                  <input required className={field} placeholder="Jane Doe" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <input required className={field} placeholder="Enter your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-xs text-zinc-400">Your email</span>
-                  <input required type="email" className={field} placeholder="jane@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <input required type="email" className={field} placeholder="Type your email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </label>
               </div>
               <label className="flex flex-1 flex-col">
@@ -122,7 +122,7 @@ export default function Contact() {
                   required
                   rows={6}
                   className={`${field} flex-1 resize-none`}
-                  placeholder="Tell me about your project or role…"
+                  placeholder="Write your message…"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
