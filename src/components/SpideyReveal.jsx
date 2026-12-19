@@ -259,7 +259,7 @@ export default function SpideyReveal({ trackRef, ready, className = "", children
 
       {/* hint */}
       <div
-        className={`pointer-events-none absolute bottom-[14%] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-300 transition-opacity duration-500 ${
+        className={`pointer-events-none absolute bottom-[24%] lg:bottom-[14%] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-300 transition-opacity duration-500 ${
           active ? "opacity-0" : "opacity-100"
         }`}
         style={{ left: stage.centerX }}

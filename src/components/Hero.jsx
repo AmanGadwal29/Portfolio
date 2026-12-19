@@ -50,13 +50,13 @@ export default function Hero({ ready }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-28 lg:justify-center lg:pb-16 lg:pt-24"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-16 lg:justify-center lg:pb-16 lg:pt-24"
     >
-      {/* Full-width Spider-Man scene: below the text on mobile, behind it on desktop */}
+      {/* Full-width Spider-Man scene: above the text on mobile, behind it on desktop */}
       <SpideyReveal
         trackRef={sectionRef}
         ready={ready}
-        className="relative order-2 -mt-6 h-[115vw] max-h-[46rem] w-full lg:absolute lg:inset-0 lg:mt-0 lg:h-auto lg:max-h-none"
+        className="relative order-1 h-[115vw] max-h-[46rem] w-full lg:absolute lg:inset-0 lg:mt-0 lg:h-auto lg:max-h-none"
       >
         <div className="absolute bottom-6 left-1/2 z-10 hidden w-[88%] max-w-sm -translate-x-1/2 lg:block lg:bottom-12 lg:left-auto lg:right-10 lg:w-auto lg:translate-x-0">
           <motion.div
@@ -73,7 +73,7 @@ export default function Hero({ ready }) {
         </div>
       </SpideyReveal>
 
-      <div className="container-x relative z-10 order-1">
+      <div className="container-x relative z-10 order-2 -mt-16 lg:mt-0">
         <motion.div style={{ y: textY, opacity: fade }} className="max-w-xl lg:max-w-[36rem]">
           <motion.div {...show(0.1)} className="glass mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-zinc-300">
             <span className="relative flex h-2 w-2">
