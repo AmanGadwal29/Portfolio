@@ -1,75 +1,96 @@
-import React from "react";
-import cardList from "./cardList.json";
-import projectList from "./projectList.json";
-import Card from "./Card";
-import ProjectCard from "./ProjectCard";
+import { useEffect, useRef, useState } from "react";
+import { animate, useInView } from "framer-motion";
+import { HiOutlineAcademicCap, HiOutlineBriefcase, HiOutlineMapPin, HiOutlineLanguage } from "react-icons/hi2";
+import { profile } from "../data/portfolio";
+import { Reveal, SectionHeading, trackSpotlight } from "./ui";
+import SectionBackdrop from "./SectionBackdrop";
 
-const About = () => {
+function Counter({ value, decimals = 0, suffix }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, value, {
+      duration: 1.6,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setDisplay(v),
+    });
+    return () => controls.stop();
+  }, [inView, value]);
+
   return (
-    <>
-      <div id="about" className="bgClr2 text-white innerShadow ">
-        <div className=" pt-16 pb-16 sm:pb-32">
-          <div className="mx-6 sm:mx-12 lg:mx-32">
-            <h1 className="text-5xl sm:text-6xl font-bold">About</h1>
-            <p className="text-xl sm:text-2xl mt-8 sm:mt-12">
-              <span className="inline-block w-20 h-2 border-t-2 border-orange-300"></span>{" "}
-              Hi, I'm Aman, currently working as a{" "}
-              <span className="text-orange-300">
-                Frontend Developer (Junior MERN Stack Developer)
-              </span>{" "}
-              with a strong foundation in building scalable and user-friendly
-              web applications. I have also completed{" "}
-              <span className="text-orange-300">
-                professional training in MERN Stack from JSpiders Institute,
-              </span>{" "}
-              which strengthened my skills across both frontend and backend
-              development. I specialize in{" "}
-              <span className="text-orange-300">
-                MongoDB, Express.js, React.js, and Node.js,
-              </span>{" "}
-              along with core frontend technologies like{" "}
-              <span className="text-orange-300">
-                HTML, CSS, JavaScript, and Tailwind CSS.
-              </span>{" "}
-              With hands-on experience, I’m passionate about turning ideas into
-              clean, efficient, and responsive digital solutions. I also have a
-              creative edge with skills in photo and video editing, allowing me
-              to craft visually engaging user experiences that go beyond code.
-              Driven by curiosity and a love for problem-solving, I’m always
-              eager to learn, collaborate, and take on new challenges that push
-              the boundaries of what I can build.
-            </p>
+    <span ref={ref}>
+      {display.toFixed(decimals)}
+      {suffix}
+    </span>
+  );
+}
+
+const facts = [
+  { icon: HiOutlineBriefcase, label: "Role", value: "Full-Stack MERN Developer, Kumudu Software Solutions" },
+  { icon: HiOutlineAcademicCap, label: "Education", value: "B.Tech Electrical Engineering, NIT Hamirpur" },
+  { icon: HiOutlineMapPin, label: "Based in", value: "Bengaluru, India" },
+  { icon: HiOutlineLanguage, label: "Languages", value: "English, Hindi" },
+];
+
+export default function About() {
+  return (
+    <section id="about" className="relative isolate py-16 sm:py-24">
+      <SectionBackdrop side="right" word="ABOUT" />
+      <div className="container-x">
+        <SectionHeading eyebrow="About me" title="Code that ships," highlight="systems that scale." />
+
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="space-y-6">
+            {profile.summary.map((p, i) => (
+              <Reveal key={i} delay={i * 0.08}>
+                <p className={`leading-relaxed ${i === 0 ? "text-xl text-zinc-200 sm:text-2xl" : "text-base text-zinc-400 sm:text-lg"}`}>
+                  {p}
+                </p>
+              </Reveal>
+            ))}
           </div>
 
-          <div className=" pt-16 sm:pt-24  flex flex-col items-center ">
-            <h1 className="text-6xl font-bold text-orange-300">My skills</h1>
-            <div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
-                {cardList.map((data) => (
-                  <Card data={data}></Card>
+          <Reveal delay={0.15}>
+            <div
+              onMouseMove={trackSpotlight}
+              className="spotlight glass relative overflow-hidden rounded-3xl p-6"
+            >
+              <ul className="relative space-y-5">
+                {facts.map(({ icon: Icon, label, value }) => (
+                  <li key={label} className="flex gap-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-lg text-accent">
+                      <Icon />
+                    </span>
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">{label}</p>
+                      <p className="mt-0.5 text-sm text-zinc-200">{value}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
-              {/* <div className="flex justify-center gap-8 mt-8">
-                {cardList.slice(8).map((data) => (
-                  <Card data={data}></Card>
-                ))}
-              </div> */}
+              </ul>
             </div>
-            <div id="projects">
-              <h1 className="text-6xl font-bold mt-16 sm:mt-32 text-center ">
-                Projects
-              </h1>
-              <div className=" mt-20 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {projectList.map((data) => (
-                  <ProjectCard data={data}></ProjectCard>
-                ))}
+          </Reveal>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {profile.stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.08}>
+              <div
+                onMouseMove={trackSpotlight}
+                className="spotlight glass group h-full rounded-3xl p-6 transition-colors hover:border-accent/30"
+              >
+                <p className="font-display text-4xl font-bold text-zinc-50 sm:text-5xl">
+                  <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                </p>
+                <p className="mt-2 text-sm leading-snug text-zinc-400">{s.label}</p>
               </div>
-            </div>
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
-};
-
-export default About;
+}
